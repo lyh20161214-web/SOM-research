@@ -1,0 +1,24 @@
+stage,definition,n_stocks
+全市场标的,"features 行数（5,475 只，已剔除 689009）",5475
+quote_ok,quote_present=True 且 limit_regime=standard,5215
+new_stock_59d,上市不足59个交易日（排除）,7
+in_delisting_period,退市整理期（排除）,0
+elig,quote_ok & ~new_stock & ~delisting,5208
+core5_invalid_elig,elig 但核心五项未全部有效,70
+pool_st_excluded,elig & core5_valid 但 ST 排除,167
+pool_662,6.6.2 普通池（不含流动性门槛）,4971
+liq_missing_or_lt20,20日成交额有效天数<20（无法判定流动性）,0
+liq_lt_5000w,"20日日均成交额<5,000万元",1402
+liq_pass_pool662,"pool_662 且 20日日均成交额>=5,000万元",3569
+pool_v1,"v1 池 = pool_662 + 流动性>=5,000万",3569
+A_原始候选池(6.6.2),pool_662 & A条件,38
+A_原始且流动性通过,classA & liq_ok,34
+A_原始且流动性通过且T日非涨跌停/一字板,classA & liq_ok & ~limit_block,34
+A_v1主名单(<=10),上一行排序前10,10
+B_原始候选池(6.6.2),pool_662 & B条件,101
+B_原始且流动性通过,classB & liq_ok,95
+B_原始且流动性通过且T日非涨跌停/一字板,classB & liq_ok & ~limit_block,95
+B_v1主名单(<=10),上一行排序前10,10
+O_原始候选池(6.6.2池口径),pool_662 且非A非B 且 (dd20_xrank<=0.2 或 rv20_xrank>=0.8),1430
+O_v1候选池,pool_v1 且非A非B 且 (O1或O2),1281
+O_v1观察区(<=5),O候选池排序前5,5
